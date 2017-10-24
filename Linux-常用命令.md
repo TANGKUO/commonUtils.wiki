@@ -2,3 +2,6 @@
 lsof -i:8080
 
 ps -ef|grep java
+
+tail -f catalina.2017-10-20.out 实时查看请求日志信息
+
