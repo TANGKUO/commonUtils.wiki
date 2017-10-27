@@ -11,7 +11,7 @@ import com.alibaba.fastjson.JSON;
  * @ClassName: LogUtil
  * @Description: ()
  * @author
- * @date 2017年10月27日 下午2:12:38
+ * @date 
  *
  */
 public class LogUtil {
