@@ -14,4 +14,19 @@ public abstract class BaseObject implements Serializable{
 	}
 	
 
+public String toString() {
+		 ReflectionToStringBuilder builder = new ReflectionToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE) {
+	            @Override
+	            protected boolean accept(Field field) {
+	                return  !field.getName().equals("bankAccNo")  		&&
+	                		!field.getName().equals("name") 	  		&&
+	                		!field.getName().equals("mobile") 	  		&&
+							!field.getName().equals("certificateCode") 	&&
+							!field.getName().equals("sign");
+	            }
+	        };
+	        return builder.toString();
+		
+	}
+
 }
