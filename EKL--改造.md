@@ -129,6 +129,6 @@ public class InitServlet extends HttpServlet {
 
 6》linux  环境
 
-
+bin/catalina.sh
 JAVA_OPTS=' -Xms1024m -Xmx2048m -XX:PermSize=512m -XX:MaxPermSize=512m -Dcatalina.fileout=/data/app/logs -Dcatalina.kafkaout=10.4.4.13:9093,10.4.4.14:9093'
 
