@@ -73,7 +73,45 @@ public class InitServlet extends HttpServlet {
 		</dependency>	  
 
 3》更改  log4j.xml 文件，请看附件 log4j.xml
+<appender name="FILEOUT" class="org.apache.log4j.RollingFileAppender">
+		<param name="Encoding" value="UTF-8" />
+		<param name="File"
+			value="${catalina.fileout}/online-cmbc-quick-P440100/online-cmbc-quick-P440100.log" />
+		<param name="Append" value="true" />
+		<param name="MaxFileSize" value="10000KB" />
+		<param name="MaxBackupIndex" value="50" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern"
+				value="{&quot;tp&quot;:&quot;LOG&quot;, &quot;tm&quot;:&quot;%d&quot;, &quot;lv&quot;:&quot;%p&quot;, &quot;st&quot;:&quot;${catalina.sys}&quot;, &quot;ap&quot;:&quot;${catalina.appid}&quot;, &quot;nd&quot;:&quot;${catalina.nodeid}&quot;, &quot;td&quot;:&quot;[%t]&quot;, &quot;dt&quot;:&quot;%m&quot;, &quot;pg&quot;:&quot;%c_%F_%L&quot;} %n" />
+		</layout>
+		<filter class="org.apache.log4j.varia.LevelRangeFilter">
+			<param name="LevelMin" value="INFO" />
+			<param name="LevelMax" value="ERROR" />
+		</filter>
+	</appender>
+	<appender name="KAFKAOUT"
+		class="org.apache.kafka.log4jappender.KafkaLog4jAppender">
+		<param name="topic" value="logstash" />
+		<param name="brokerList" value="${catalina.kafkaout}" />
+		<param name="compressionType" value="none" />
+		<param name="syncSend" value="false" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern"
+				value="{&quot;tp&quot;:&quot;LOG&quot;, &quot;tm&quot;:&quot;%d&quot;, &quot;lv&quot;:&quot;%p&quot;, &quot;st&quot;:&quot;${catalina.sys}&quot;, &quot;ap&quot;:&quot;${catalina.appid}&quot;, &quot;nd&quot;:&quot;${catalina.nodeid}&quot;, &quot;td&quot;:&quot;[%t]&quot;, &quot;dt&quot;:&quot;%m&quot;, &quot;pg&quot;:&quot;%c_%F_%L&quot;} %n" />
+		</layout>
+	</appender>
 
+<!-- root部分定义了log4j的默认输出级别和方式 -->
+	<root>
+		<priority value="INFO" /><!-- 接受INFO级别以上的日志 -->
+		<appender-ref ref="STDOUT" />
+		<appender-ref ref="DEBUG" />
+		<appender-ref ref="INFO" /><!-- 输出到INFO这个appender -->
+		<appender-ref ref="WARN" />
+		<appender-ref ref="ERROR" />
+		<appender-ref ref="FILEOUT" />
+		<appender-ref ref="KAFKAOUT" />
+	</root>
 4》web.xml
 <servlet>
 	<servlet-name>initServlet</servlet-name>
