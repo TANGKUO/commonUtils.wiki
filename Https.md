@@ -312,3 +312,70 @@ Overlapped try statements detected. Not all exception handlers will be resolved 
 	Exit status: 0
 	Caught exceptions:
 */
+
+
+
+
+
+/*jadclipse*/// Decompiled by Jad v1.5.8g. Copyright 2001 Pavel Kouznetsov.
+// Jad home page: http://www.kpdus.com/jad.html
+// Decompiler options: packimports(3) radix(10) lradix(10) 
+// Source File Name:   HttpclientException.java
+
+package com.mbfe.common.httpclient;
+
+import com.pay.common.exception.CheckException;
+
+public class HttpclientException extends CheckException
+{
+
+    public HttpclientException(String excepInfo[])
+    {
+        super(excepInfo);
+    }
+
+    public HttpclientException(String excepInfo[], String extInfo)
+    {
+        super(excepInfo, extInfo);
+    }
+
+    public static String SYS_PRE;
+    public static String RESP_NETWORK_ERROR[];
+    public static String RESP_IO_ERROR[];
+    public static String RESP_CLIENTPROTOCOL_ERROR[];
+    public static String UNSUPPORT_ENCODING[];
+    public static String RESP_HTPP_STATUS_NOTOK[];
+
+    static 
+    {
+        SYS_PRE = "HC";
+        RESP_NETWORK_ERROR = (new String[] {
+            (new StringBuilder()).append(SYS_PRE).append("001").toString(), "http\u7F51\u7EDC\u5F02\u5E38!", (new StringBuilder()).append(TYPE_ERROR).append("").toString()
+        });
+        RESP_IO_ERROR = (new String[] {
+            (new StringBuilder()).append(SYS_PRE).append("002").toString(), "http IO\u5F02\u5E38!", (new StringBuilder()).append(TYPE_ERROR).append("").toString()
+        });
+        RESP_CLIENTPROTOCOL_ERROR = (new String[] {
+            (new StringBuilder()).append(SYS_PRE).append("003").toString(), "ClientProtocol\u5F02\u5E38!", (new StringBuilder()).append(TYPE_ERROR).append("").toString()
+        });
+        UNSUPPORT_ENCODING = (new String[] {
+            (new StringBuilder()).append(SYS_PRE).append("004").toString(), "\u4E0D\u652F\u6301\u7684encoding!", (new StringBuilder()).append(TYPE_ERROR).append("").toString()
+        });
+        RESP_HTPP_STATUS_NOTOK = (new String[] {
+            (new StringBuilder()).append(SYS_PRE).append("005").toString(), "\u8FD4\u56DE\u975E200\u72B6\u6001!", (new StringBuilder()).append(TYPE_ERROR).append("").toString()
+        });
+    }
+}
+
+
+/*
+	DECOMPILATION REPORT
+
+	Decompiled from: D:\work\maven-repository\com\sdj\CommonUtil\2.1.14\CommonUtil-2.1.14.jar
+	Total time: 110 ms
+	Jad reported messages/errors:
+	Exit status: 0
+	Caught exceptions:
+*/
+
+
