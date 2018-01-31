@@ -49,9 +49,9 @@ RabbitMQ 服务已经启动成功。
 C:\Program Files\RabbitMQServer\rabbitmq_server-3.7.2\sbin>
 
 
-http://blog.csdn.net/mooreliu/article/details/44673845
-http://blog.csdn.net/hzw19920329/article/details/53156015
-http://www.rabbitmq.com/
+http://blog.csdn.net/mooreliu/article/details/44673845;
+http://blog.csdn.net/hzw19920329/article/details/53156015;
+http://www.rabbitmq.com/;
 
 ---按照步骤执行后，界面管理控制台启动成功
 http://127.0.0.1:15672/#/
