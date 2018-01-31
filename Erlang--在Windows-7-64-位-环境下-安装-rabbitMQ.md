@@ -56,3 +56,9 @@ http://www.rabbitmq.com/;
 ---按照步骤执行后，界面管理控制台启动成功
 http://127.0.0.1:15672/#/
 
+-- maven项目依赖操作jar
+<dependency>
+			<groupId>com.rabbitmq</groupId>
+			<artifactId>amqp-client</artifactId>
+			<version>3.6.0</version>
+		</dependency>
