@@ -62,3 +62,27 @@ http://127.0.0.1:15672/#/
 			<artifactId>amqp-client</artifactId>
 			<version>3.6.0</version>
 		</dependency>
+
+-- windows10 
+
+
+C:\Windows\system32>cd C:\Program Files\RabbitMQServer\rabbitmq_server-3.7.3\sbin
+
+C:\Program Files\RabbitMQServer\rabbitmq_server-3.7.3\sbin>rabbitmq-plugins enable rabbitmq_management
+Enabling plugins on node rabbit@LAPTOP-L4UQ5GIM:
+rabbitmq_management
+The following plugins have been configured:
+  rabbitmq_management
+  rabbitmq_management_agent
+  rabbitmq_web_dispatch
+Applying plugin configuration to rabbit@LAPTOP-L4UQ5GIM...
+The following plugins have been enabled:
+  rabbitmq_management
+  rabbitmq_management_agent
+  rabbitmq_web_dispatch
+
+enabled 3 plugins.
+Offline change; changes will take effect at broker restart.
+
+C:\Program Files\RabbitMQServer\rabbitmq_server-3.7.3\sbin>
+
